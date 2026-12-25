@@ -23,11 +23,13 @@ jobs:
           cp index.html deploy/
           cp wolf.svg deploy/
           cp favicon.ico deploy/
+          cp robots.txt deploy/
           pushd blog
           ./generate.sh
           popd
           mkdir deploy/blog
           mv blog/stylesheet.css deploy/blog
+          mv blog/out/sitemap.xml deploy/sitemap.xml
           mv blog/out/* deploy/blog/
       - name: Setup Pages
         uses: actions/configure-pages@v4

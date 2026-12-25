@@ -41,7 +41,7 @@ for file in "${articles_array[@]}"; do
     echo "filedir: $filedir"
 
     mkdir -p "$output_dir/$article"
-    # TODO: in the future, remove article md from output directory
+    # Copy article assets; the raw Markdown is removed after rendering.
     cp -r "$filedir" "$output_dir/" 
     pandoc "$path" \
 	    -o "$output_dir/$article/index.html" \
@@ -56,3 +56,16 @@ for file in "${articles_array[@]}"; do
 done
 
 pandoc "$list_file" -f html -o "out/index.html" --template=list-template.html
+
+{
+    echo '<?xml version="1.0" encoding="UTF-8"?>'
+    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    echo '  <url><loc>https://hatiresearch.eu/</loc></url>'
+    echo '  <url><loc>https://hatiresearch.eu/blog/</loc></url>'
+    for file in "${articles_array[@]}"; do
+        path=$(echo "$file" | cut -d ' ' -f 2-)
+        article=$(basename "$(dirname "$path")")
+        printf '  <url><loc>https://hatiresearch.eu/blog/%s/</loc></url>\n' "$article"
+    done
+    echo '</urlset>'
+} > "$output_dir/sitemap.xml"
