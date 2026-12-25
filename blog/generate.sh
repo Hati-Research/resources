@@ -46,7 +46,11 @@ for file in "${articles_array[@]}"; do
     pandoc "$path" \
 	    -o "$output_dir/$article/index.html" \
 	    --template=post-template.html \
-	    --highlight-style nord.theme
+	    --highlight-style nord.theme \
+	    --metadata canonical="https://hatiresearch.eu/blog/$article/"
+
+    # Keep article assets, but do not publish the raw Markdown as a duplicate page.
+    rm -f "$output_dir/$article/article.md"
 
     echo "<div class=\"item\"><a href=\"$article\">$title</a><span class=\"date\">$creation_date</span> • $author</div>" >> $list_file
 done
